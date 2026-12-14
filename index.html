@@ -1,54 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XOXO GAME</title>
-    <link rel="stylesheet" href="game.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="XOXO Unarchived : un jeu de morpion moderne, jouable à deux ou contre l'ordinateur.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="XOXO Unarchived — Morpion">
+  <meta property="og:description" content="Une partie de morpion ? Défiez un ami ou l'ordinateur.">
+  <meta property="og:image" content="game.png">
+  <title>XOXO Unarchived — Morpion</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+  <script src="game-engine.js" defer></script>
+  <script src="game.js" defer></script>
 </head>
-
 <body>
-    <div id="game-container">
-        <div id="game-img">
-            <img src="game.png" alt="">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="XOXO Unarchived, accueil">
+        <span class="brand-mark" aria-hidden="true"><span>×</span><span>○</span></span>
+        <span class="brand-name">XOXO<span>UNARCHIVED</span></span>
+      </a>
+      <span class="topbar-note"><span class="live-dot"></span> CLASSIC GAME · NEW ENERGY</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">LE CLASSIQUE, AUTREMENT</p>
+      <h1>Prêt à jouer<span> ?</span></h1>
+      <p class="intro-copy">Un plateau. Deux symboles. Une seule façon de gagner.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Jeu de morpion">
+      <div class="game-panel panel">
+        <div class="panel-topline">
+          <div>
+            <p class="eyebrow">PARTIE EN COURS</p>
+            <h2 id="game-mode-label">Duel local</h2>
+          </div>
+          <span class="round-pill" id="round-label">MANCHE 01</span>
         </div>
 
-        <table id="game-body" class="">
-            <tr>
-                <td id="1"></td>
-                <td id="2"></td>
-                <td id="3"></td>
-            </tr>
-
-            <tr>
-                <td id="4"></td>
-                <td id="5"></td>
-                <td id="6"></td>
-            </tr>
-
-            <tr>
-                <td id="7"></td>
-                <td id="8"></td>
-                <td id="9"></td>
-            </tr>
-        </table>
-
-        <div id="game-statut">
-            <div class="joueur"></div>
-            <div id="statut">
-                <div id="reset">
-                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 8V3L3 6L6 9V6" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        <path
-                            d="M6 6C7.5 4.5 9.6 3.8 11.7 4C15.4 4.3 18.3 7.4 18.5 11.1C18.8 15.4 15.5 19 11.2 19C8.6 19 6.3 17.7 5 15.7"
-                            fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-                </div>
-            </div>
+        <div class="scoreboard" aria-label="Scores">
+          <div class="score-card score-x" id="score-card-x">
+            <span class="score-symbol">×</span>
+            <span class="score-name" id="score-name-x">Joueur X</span>
+            <strong id="score-x" aria-live="polite">0</strong>
+          </div>
+          <div class="score-divider"><span>VS</span></div>
+          <div class="score-card score-o" id="score-card-o">
+            <span class="score-symbol">○</span>
+            <span class="score-name" id="score-name-o">Joueur O</span>
+            <strong id="score-o" aria-live="polite">0</strong>
+          </div>
         </div>
-    </div>
+
+        <div class="turn-banner" id="turn-banner" aria-live="polite" aria-atomic="true">
+          <span class="turn-indicator" id="turn-indicator">×</span>
+          <span id="status-message">Au joueur X de jouer</span>
+        </div>
+
+        <div class="board" id="game-board" role="group" aria-label="Plateau de morpion">
+          <button class="cell" type="button" data-index="0" aria-label="Case 1, vide"></button>
+          <button class="cell" type="button" data-index="1" aria-label="Case 2, vide"></button>
+          <button class="cell" type="button" data-index="2" aria-label="Case 3, vide"></button>
+          <button class="cell" type="button" data-index="3" aria-label="Case 4, vide"></button>
+          <button class="cell" type="button" data-index="4" aria-label="Case 5, vide"></button>
+          <button class="cell" type="button" data-index="5" aria-label="Case 6, vide"></button>
+          <button class="cell" type="button" data-index="6" aria-label="Case 7, vide"></button>
+          <button class="cell" type="button" data-index="7" aria-label="Case 8, vide"></button>
+          <button class="cell" type="button" data-index="8" aria-label="Case 9, vide"></button>
+        </div>
+
+        <div class="game-actions">
+          <button class="button button-secondary" id="undo-button" type="button" disabled>
+            <span aria-hidden="true">↶</span> Annuler
+          </button>
+          <button class="button button-primary" id="rematch-button" type="button">
+            Rejouer <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel settings-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">PERSONNALISATION</p><h2>Ta partie</h2></div>
+            <span class="settings-icon" aria-hidden="true">⚙</span>
+          </div>
+
+          <label class="field-label" for="mode-select">Mode de jeu</label>
+          <select id="mode-select" class="field">
+            <option value="local">Deux joueurs</option>
+            <option value="computer">Contre l'ordinateur</option>
+          </select>
+
+          <div id="computer-options" class="options-group" hidden>
+            <label class="field-label" for="symbol-select">Ton symbole</label>
+            <select id="symbol-select" class="field">
+              <option value="X">X — Croix</option>
+              <option value="O">O — Cercle</option>
+            </select>
+            <label class="field-label" for="difficulty-select">Difficulté</label>
+            <select id="difficulty-select" class="field">
+              <option value="easy">Facile</option>
+              <option value="medium">Intermédiaire</option>
+              <option value="hard">Difficile</option>
+            </select>
+          </div>
+
+          <label class="field-label" for="starter-select">Qui commence ?</label>
+          <select id="starter-select" class="field">
+            <option value="X">Joueur X</option>
+            <option value="O">Joueur O</option>
+            <option value="random">Aléatoire</option>
+          </select>
+
+          <button class="button button-primary button-wide" id="apply-settings" type="button">Nouvelle partie</button>
+          <p class="settings-hint">Changer les paramètres démarre une nouvelle manche.</p>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">TES DERNIÈRES PARTIES</p><h2>Historique</h2></div>
+            <span class="history-count" id="history-count">0</span>
+          </div>
+          <ul class="history-list" id="history-list">
+            <li class="history-empty">Tes résultats apparaîtront ici.</li>
+          </ul>
+          <button class="text-button" id="clear-history" type="button">Effacer l'historique</button>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span>XOXO UNARCHIVED</span>
+      <span>Un jeu simple. Des choix décisifs.</span>
+      <button class="footer-reset" id="reset-scores" type="button">Réinitialiser les scores</button>
+    </footer>
+  </main>
+  <noscript><p class="noscript">Active JavaScript pour jouer à XOXO Unarchived.</p></noscript>
 </body>
-    <script src="game.js"></script>
 </html>
