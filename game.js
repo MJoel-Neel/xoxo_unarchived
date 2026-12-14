@@ -118,7 +118,7 @@
       cell.classList.toggle('winning', Boolean(state.winningLine && state.winningLine.includes(index)));
       cell.disabled = state.status !== 'playing' || symbol !== null || !isHumanTurn();
       cell.setAttribute('aria-label', `Case ${index + 1}, ${symbol ? `occupée par ${symbol}` : 'vide'}`);
-    });
+    }); 
 
     elements.scoreX.textContent = String(scores.X || 0);
     elements.scoreO.textContent = String(scores.O || 0);
